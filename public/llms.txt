@@ -7,6 +7,8 @@
 - [Analyse a chat](https://chatlens.somansh.in/): upload your own export
 - [Sample analysis](https://chatlens.somansh.in/?demo): see a generated sample, no upload needed
 - [Check it doesn't upload](https://chatlens.somansh.in/verify-no-upload): four browser checks for the no-upload claim
+- [How to export a WhatsApp chat](https://chatlens.somansh.in/export-whatsapp-chat): Android and iPhone steps, limits
+- [Instagram and Messenger chat analyzer](https://chatlens.somansh.in/instagram-chat-analyzer): get the JSON from Meta and analyse one chat
 - [WhatsApp Wrapped without an app](https://chatlens.somansh.in/whatsapp-wrapped): export a chat and get a recap in the browser
 
 ## Details
