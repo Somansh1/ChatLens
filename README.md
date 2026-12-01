@@ -93,4 +93,4 @@ Next.js 16, React 19, Tailwind CSS v4, lucide-react icons. Charts are drawn by h
 
 ## Licence
 
-No licence has been chosen yet, so by default all rights are reserved.
+MIT. See [LICENSE](LICENSE).
