@@ -9,7 +9,8 @@ import { Logo, Shape } from "@/components/panel"
 import type { Platform, ChatAnalysis, CallData } from "@/lib/types"
 import { parseContent, mergeMessages, mergeCalls, analyzeMessages } from "@/lib/process-chat"
 import { generateSampleChat } from "@/lib/sample-chat"
-import { faq } from "@/lib/faq"
+import { faq, faqJsonLd } from "@/lib/faq"
+import { pages } from "@/lib/pages"
 
 interface UploadPageProps {
   onAnalysisComplete: (data: ChatAnalysis) => void
@@ -465,6 +466,7 @@ export function UploadPage({ onAnalysisComplete }: UploadPageProps) {
 
           {/* Questions people search for; the same text is in the FAQPage structured data (lib/faq.ts) */}
           <section id="faq" className="tone-cream block-surface reveal scroll-mt-6 p-6 sm:p-8" style={{ animationDelay: "260ms" }}>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
             <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr]">
               <h2 className="display text-4xl sm:text-5xl">Questions</h2>
               <div>
@@ -490,6 +492,13 @@ export function UploadPage({ onAnalysisComplete }: UploadPageProps) {
         <a href="#privacy" className="font-semibold text-cream underline-offset-4 hover:underline">
           How to check
         </a>
+        <nav aria-label="Guides" className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2">
+          {pages.map((p) => (
+            <a key={p.href} href={p.href} className="hover:text-cream">
+              {p.title}
+            </a>
+          ))}
+        </nav>
       </footer>
     </div>
   )

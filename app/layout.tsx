@@ -2,7 +2,6 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google"
 import "./globals.css"
-import { faq } from "@/lib/faq"
 
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body" })
 const heavy = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-heavy" })
@@ -64,11 +63,6 @@ const jsonLd = {
       name: "Somansh Goel",
       url: "https://www.somansh.in/",
       sameAs: ["https://github.com/Somansh1"],
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://chatlens.somansh.in/#faq",
-      mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
     },
   ],
 }

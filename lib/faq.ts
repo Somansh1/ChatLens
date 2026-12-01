@@ -26,3 +26,10 @@ export const faq = [
     a: "It is a list of positive and negative English words, with no sense of sarcasm or context. The scores are for fun, not a measure of a relationship.",
   },
 ]
+
+// FAQPage structured data, rendered only on the page that shows the FAQ.
+export const faqJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+}).replace(/</g, "\\u003c")
