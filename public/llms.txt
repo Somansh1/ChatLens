@@ -1,0 +1,15 @@
+# ChatLens
+
+> Browser-only analyser for WhatsApp, Instagram and Messenger chat exports. Files are read in the browser and never uploaded; the site's Content-Security-Policy blocks all network requests (connect-src 'none').
+
+## Pages
+
+- [Analyse a chat](https://chatlens.somansh.in/): upload your own export
+- [Sample analysis](https://chatlens.somansh.in/?demo): see a generated sample, no upload needed
+
+## Details
+
+- Accepts: WhatsApp .txt (Android and iPhone formats), Instagram and Messenger message_*.json (several files are merged).
+- Shows: message share, activity by hour, longest streak, average response time, who starts conversations, signature phrases, top emojis, word-list sentiment, call stats.
+- Limits: sentiment is an English word list; the playful scores are heuristics; it compares two people.
+- Made by Somansh Goel: https://www.somansh.in/
