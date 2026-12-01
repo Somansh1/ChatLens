@@ -16,8 +16,55 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://chatlens.somansh.in"),
   title,
   description,
+  alternates: { canonical: "/" },
   openGraph: { title, description, type: "website", siteName: "ChatLens" },
   twitter: { card: "summary_large_image", title, description },
+}
+
+// Structured data for search engines and AI answers. A JSON-LD block is data, not script, and the CSP allows it.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://chatlens.somansh.in/#website",
+      url: "https://chatlens.somansh.in/",
+      name: "ChatLens",
+      description,
+      inLanguage: "en",
+      publisher: { "@id": "https://www.somansh.in/#person" },
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://chatlens.somansh.in/#app",
+      name: "ChatLens",
+      url: "https://chatlens.somansh.in/",
+      description,
+      image: "https://chatlens.somansh.in/opengraph-image.png",
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any (web browser)",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      isAccessibleForFree: true,
+      featureList: [
+        "WhatsApp chat analysis",
+        "Instagram chat analysis",
+        "Messenger chat analysis",
+        "Message share per person",
+        "Activity by hour",
+        "Average response time",
+        "Signature phrases and top emojis",
+      ],
+      author: { "@id": "https://www.somansh.in/#person" },
+      isPartOf: { "@id": "https://chatlens.somansh.in/#website" },
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.somansh.in/#person",
+      name: "Somansh Goel",
+      url: "https://www.somansh.in/",
+      sameAs: ["https://github.com/Somansh1"],
+    },
+  ],
 }
 
 export default function RootLayout({
@@ -28,6 +75,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={`font-sans antialiased ${body.variable} ${heavy.variable}`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
         {children}
       </body>
     </html>
