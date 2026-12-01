@@ -2,11 +2,12 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google"
 import "./globals.css"
+import { faq } from "@/lib/faq"
 
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body" })
 const heavy = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-heavy" })
 
-const title = "ChatLens - Your chat, by the numbers"
+const title = "ChatLens: WhatsApp chat analyzer that stays on your device"
 const description =
   "Drop in a WhatsApp, Instagram or Messenger export and see who texts more, when you talk, and what you say most. Nothing leaves your browser."
 
@@ -63,6 +64,11 @@ const jsonLd = {
       name: "Somansh Goel",
       url: "https://www.somansh.in/",
       sameAs: ["https://github.com/Somansh1"],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://chatlens.somansh.in/#faq",
+      mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
     },
   ],
 }

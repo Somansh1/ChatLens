@@ -9,6 +9,7 @@ import { Logo, Shape } from "@/components/panel"
 import type { Platform, ChatAnalysis, CallData } from "@/lib/types"
 import { parseContent, mergeMessages, mergeCalls, analyzeMessages } from "@/lib/process-chat"
 import { generateSampleChat } from "@/lib/sample-chat"
+import { faq } from "@/lib/faq"
 
 interface UploadPageProps {
   onAnalysisComplete: (data: ChatAnalysis) => void
@@ -238,8 +239,8 @@ export function UploadPage({ onAnalysisComplete }: UploadPageProps) {
               </h1>
               <div>
                 <p className="max-w-lg text-pretty text-lg text-muted-foreground">
-                  Drop in a WhatsApp, Instagram or Messenger export and find out who texts more, when you talk and what
-                  you say most. The file never leaves your device.
+                  A WhatsApp, Instagram and Messenger chat analyzer that runs in your browser. Drop in an export and find
+                  out who texts more, when you talk and what you say most. The file never leaves your device.
                 </p>
                 <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <button
@@ -459,6 +460,26 @@ export function UploadPage({ onAnalysisComplete }: UploadPageProps) {
                   </li>
                 ))}
               </ol>
+            </div>
+          </section>
+
+          {/* Questions people search for; the same text is in the FAQPage structured data (lib/faq.ts) */}
+          <section id="faq" className="tone-cream block-surface reveal scroll-mt-6 p-6 sm:p-8" style={{ animationDelay: "260ms" }}>
+            <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr]">
+              <h2 className="display text-4xl sm:text-5xl">Questions</h2>
+              <div>
+                {faq.map(({ q, a }) => (
+                  <details key={q} className="group border-t border-line py-4 first:border-t-0 first:pt-0">
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+                      <h3>{q}</h3>
+                      <span aria-hidden="true" className="display text-2xl leading-none transition-transform group-open:rotate-45">
+                        +
+                      </span>
+                    </summary>
+                    <p className="mt-2 text-sm text-muted-foreground">{a}</p>
+                  </details>
+                ))}
+              </div>
             </div>
           </section>
         </div>
